@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        AI Bible Study Assistant
+    </title>
+
+
+    <style>
+
+        body {
+
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f4f4f4;
+
+        }
+
+
+        h1 {
+
+            text-align: center;
+
+        }
+
+
+        input {
+
+            width: 70%;
+            padding: 12px;
+            font-size: 16px;
+
+        }
+
+
+        button {
+
+            padding: 12px 20px;
+            background: #2c7be5;
+            color: white;
+            border: none;
+            cursor: pointer;
+
+        }
+
+
+        #response {
+
+            margin-top: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            line-height: 1.6;
+
+        }
+
+
+    </style>
+
+
+</head>
+
+
+
+<body>
+
+
+<h1>📖 AI Bible Study Assistant</h1>
+
+
+<p>
+Ask any question about the Bible.
+</p>
+
+
+
+<input 
+    id="question"
+    type="text"
+    placeholder="Example: Tell me about Moses"
+>
+
+
+
+<button onclick="askBible()">
+Ask
+</button>
+
+
+
+<div id="response">
+
+Your answer will appear here...
+
+</div>
+
+
+
+
+<script>
+
+
+async function askBible(){
+
+
+    const question = document
+        .getElementById("question")
+        .value;
+
+
+    const responseBox = document
+        .getElementById("response");
+
+
+
+    if(question.trim() === ""){
+
+        responseBox.innerHTML =
+        "Please enter a question.";
+
+        return;
+
+    }
+
+
+
+    responseBox.innerHTML =
+    "Thinking... 📖";
+
+
+
+    try{
+
+
+        const response = await fetch(
+            "http://127.0.0.1:8000/ask",
+            {
+
+                method:"POST",
+
+                headers:{
+
+                    "Content-Type":"application/json"
+
+                },
+
+
+                body:JSON.stringify({
+
+                    prompt: question
+
+                })
+
+            }
+        );
+
+
+
+        const data = await response.json();
+
+
+
+        console.log(data);
+
+
+
+        responseBox.innerHTML =
+        data.answer;
+
+
+
+    }
+
+    catch(error){
+
+
+        responseBox.innerHTML =
+        "Could not connect to backend.";
+
+
+        console.log(error);
+
+
+    }
+
+
+}
+
+
+</script>
+
+
+
+</body>
+
+</html>
