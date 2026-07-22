@@ -4,6 +4,11 @@ from dotenv import load_dotenv
 from groq import Groq
 
 from app.prompts.system_prompt import SYSTEM_PROMPT
+from app.config.settings import (
+    LLM_MODEL,
+    TEMPERATURE,
+    MAX_TOKENS,
+)
 
 load_dotenv()
 
@@ -16,18 +21,20 @@ print("Groq initialized successfully")
 print("===================================")
 
 
-def ask_llm(prompt):
+def ask_llm(prompt: str) -> str:
+    """
+    Sends a prompt to the configured Large Language Model (Groq)
+    and returns the generated response.
+    """
 
-    print("===================================")
-    print("Received prompt:", prompt)
+    print(f"Received prompt: {prompt}")
 
     try:
-
         print("Sending request to Groq...")
 
         completion = client.chat.completions.create(
 
-            model="llama-3.3-70b-versatile",
+            model=LLM_MODEL,
 
             messages=[
 
@@ -43,26 +50,18 @@ def ask_llm(prompt):
 
             ],
 
-            temperature=0.2,
+            temperature=TEMPERATURE,
 
-            max_tokens=1500
+            max_tokens=MAX_TOKENS
 
         )
 
-        answer = completion.choices[0].message.content
+        print("Groq replied.")
 
-        print("Groq replied successfully.")
-        print("===================================")
-        print(answer)
-        print("===================================")
-
-        return answer
+        return completion.choices[0].message.content
 
     except Exception as e:
 
-        print("===================================")
-        print("GROQ ERROR")
-        print(str(e))
-        print("===================================")
+        print("ERROR:", e)
 
         return f"Groq Error: {str(e)}"
