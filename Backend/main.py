@@ -1,12 +1,14 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routes.ask import router as ask_router
+from app.routes.bible import router as bible_router
+
 
 app = FastAPI(
     title="AI Bible Study Assistant",
     version="1.0"
 )
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -16,7 +18,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(ask_router)
+
+app.include_router(bible_router)
 
 
 @app.get("/")
